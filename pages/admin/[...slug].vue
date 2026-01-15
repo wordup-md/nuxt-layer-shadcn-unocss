@@ -61,11 +61,21 @@ const page = computed(() => {
   }
 })
 
+// const parsedMd = ref()
 watch(page, async (newVal) => {
   if (newVal?.['navigation.redirect']) {
     await navigateTo(newVal['navigation.redirect'])
   }
+
+  // const { parseMarkdown } = await import('@nuxtjs/mdc/runtime')
+  // // console.log(page.value)
+  // parsedMd.value = await parseMarkdown(page.value?.content, {
+  //   // ...props.parserOptions,
+  //   // toc: props.partial ? false : props.parserOptions?.toc,
+  //   // contentHeading: props.partial ? false : props.parserOptions?.contentHeading,
+  // })
 }, { immediate: true })
+// const body = computed(() => parsedMd.value?.body)
 </script>
 
 <template>
@@ -86,6 +96,7 @@ watch(page, async (newVal) => {
             :level="1"
             :navigation="tree"
             :is-mobile="false"
+            :use-md="false"
           />
         </aside>
 

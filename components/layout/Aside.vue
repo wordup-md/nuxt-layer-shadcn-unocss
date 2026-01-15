@@ -4,7 +4,7 @@
     class="app__aside relative overflow-hidden text-sm mt-6 pr-6 md:pr-4 h-[calc(100vh-var(--header-height)-var(--banner-height)-7rem)]"
     type="hover"
   >
-    <template v-if="!tree?.children.length">
+    <template v-if="!tree?.children.length && !useMd">
       <LayoutHeaderNavMobile
         v-if="isMobile"
         class="mb-5 border-b pb-2"
@@ -49,10 +49,11 @@ import type { NavItem } from '@nuxt/content'
 import AsideMenuItem from './AsideMenuItem.vue'
 import AsideTree2 from './AsideTree2.vue'
 
-const { isMobile, navigation, level = 0 } = defineProps<{
+const { isMobile, navigation, level = 0, useMd = true } = defineProps<{
   isMobile: boolean
   navigation?: NavItem[]
   level?: number
+  useMd?: boolean
 }>()
 
 const { navDirFromPath } = useContentHelpers()
