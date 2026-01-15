@@ -77,15 +77,15 @@ const _title = computed(() => {
         />
 
         <UiAlertTitle
-          class="mb-0 flex flex-row gap-2"
+          class="mb-0 flex flex-row gap-2 mr-8 justify-between w-full"
         >
-          <span class="font-semibold">{{ _title }}</span>
-          <span
+          <div class="font-semibold leading-snug">{{ _title }}</div>
+          <div
             v-if="size"
-            class="text-sm font-normal text-muted-foreground"
+            class="text-sm font-normal text-muted-foreground whitespace-nowrap"
           >
             ( {{ fileSize(size) }} )
-          </span>
+          </div>
         </UiAlertTitle>
       </div>
     </a>
