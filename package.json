@@ -64,7 +64,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "nuxt": "3.17.2",
-    "nuxt-og-image": "^4.1.4",
+    "nuxt-og-image": "^6.2.5",
     "reka-ui": "^2.2.1",
     "tailwind-merge": "^3.2.0"
   },
